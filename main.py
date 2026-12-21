@@ -138,7 +138,8 @@ def solve_grid(row_clues, col_clues, given):
             for j in Sp[k]:
                 if unres[j]:
                     count += 1
-                    forks += (v[j - 1] & Wm[j] & v[j] & (v[j] >> 1)).bit_count()
+                    vj = v[j]
+                    forks += (v[j - 1] & Wm[j] & vj & (vj >> 1)).bit_count()
             ranks[k] = (forks / (count * count), k) if count else (HUGE, k)
         score, k = min(ranks)
         if score == HUGE:
